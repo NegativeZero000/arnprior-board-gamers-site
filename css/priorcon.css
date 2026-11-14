@@ -78,6 +78,38 @@
     }
 }
 
+.page-priorcon #sbsr-1475 .priorcon-contact-lead {
+    margin-top: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+#priorcon-contact {
+    padding: var(--sectionPadding);
+    padding-top: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.priorcon-contact-strip {
+    max-width: 44rem;
+    width: 100%;
+    margin: auto;
+    text-align: center;
+    padding: clamp(2rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid #e8e8e8;
+    border-radius: 1rem;
+    background-color: #f7f7f7;
+}
+
+.priorcon-contact-strip .cs-title {
+    margin: 0 0 0.75rem;
+    max-width: none;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--themeColorOne);
+}
+
+.priorcon-contact-strip .cs-text {
+    margin: 0 0 1.5rem;
+    max-width: none;
+}
+
 #priorcon-details {
     padding: var(--sectionPadding);
 }
@@ -272,6 +304,16 @@ body.page-priorcon #services-1188 .cs-card-group {
 
     html.dark-mode .priorcon-accordion .cs-title,
     html.dark-mode .priorcon-accordion .cs-text {
+        color: var(--bodyTextColorWhite);
+    }
+
+    html.dark-mode .priorcon-contact-strip {
+        background-color: var(--medium);
+        border-color: transparent;
+    }
+
+    html.dark-mode .priorcon-contact-strip .cs-title,
+    html.dark-mode .priorcon-contact-strip .cs-text {
         color: var(--bodyTextColorWhite);
     }
 }
