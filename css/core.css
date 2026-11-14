@@ -8,6 +8,9 @@
     --bodyTextColor: #4e4b66;
     --bodyTextColorWhite: #fafbfc;
     --dark: #1a1a1a;
+    /* CodeStitch dark-mode surfaces (mobile nav drawer, service cards) */
+    --medium: #292934;
+    --accent: #323239;
     /* 13px - 16px */
     --topperFontSize: clamp(0.8125rem, 1.6vw, 1rem);
     /* 31px - 49px */
@@ -26,7 +29,7 @@ body {
     background-color: #fff;
 }
 
-body.dark-mode {
+html.dark-mode body {
     background-color: var(--dark);
 }
 

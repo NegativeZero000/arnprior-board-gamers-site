@@ -138,10 +138,10 @@
 }
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
-    body.dark-mode #gallery-1152 .cs-topper {
+    html.dark-mode #gallery-1152 .cs-topper {
         color: var(--secondary);
     }
-    body.dark-mode #gallery-1152 .cs-title {
+    html.dark-mode #gallery-1152 .cs-title {
         color: var(--bodyTextColorWhite);
     }
 }

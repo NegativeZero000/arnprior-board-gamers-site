@@ -3,11 +3,11 @@
 <--- -------------------------- -*/
 /* Mobile - 360px */
 @media only screen and (min-width: 0px) {
-    body.dark-mode #dark-mode-toggle .cs-sun {
+    html.dark-mode #dark-mode-toggle .cs-sun {
         opacity: 1;
         transform: translate(-50%, -50%);
     }
-    body.dark-mode #dark-mode-toggle .cs-moon {
+    html.dark-mode #dark-mode-toggle .cs-moon {
         opacity: 0;
         transform: translate(-50%, -150%);
         fill: #fff;
@@ -237,20 +237,20 @@
 }
 /* Dark Mode */
 @media only screen and (max-width: 1023.5px) {
-    body.dark-mode #cs-navigation {
+    html.dark-mode #cs-navigation {
         background-color: var(--dark);
     }
-    body.dark-mode #cs-navigation .cs-logo {
+    html.dark-mode #cs-navigation .cs-logo {
         /* makes it white */
         filter: grayscale(1) brightness(1000%);
     }
-    body.dark-mode #cs-navigation .cs-line {
+    html.dark-mode #cs-navigation .cs-line {
         background-color: #fff;
     }
-    body.dark-mode #cs-navigation .cs-ul-wrapper {
+    html.dark-mode #cs-navigation .cs-ul-wrapper {
         background-color: var(--medium);
     }
-    body.dark-mode #cs-navigation .cs-li-link {
+    html.dark-mode #cs-navigation .cs-li-link {
         color: var(--bodyTextColorWhite);
     }
 }
@@ -542,18 +542,18 @@
 } */
 /* Dark Mode */
 @media only screen and (min-width: 1024px) {
-    body.dark-mode #cs-navigation {
+    html.dark-mode #cs-navigation {
         background-color: var(--dark);
     }
 
-    body.dark-mode #cs-navigation .cs-li-link,
-    body.dark-mode #cs-navigation .cs-phone {
+    html.dark-mode #cs-navigation .cs-li-link,
+    html.dark-mode #cs-navigation .cs-phone {
         color: var(--bodyTextColorWhite);
     }
-    body.dark-mode #cs-navigation .cs-phone-icon {
+    html.dark-mode #cs-navigation .cs-phone-icon {
         filter: grayscale(1) brightness(10005);
     }
-    body.dark-mode #cs-navigation .cs-li-link:before {
+    html.dark-mode #cs-navigation .cs-li-link:before {
         background-color: var(--primaryLight);
     }
 }
@@ -821,16 +821,16 @@
 }
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
-    body.dark-mode #cs-footer-1292 .cs-text,
-    body.dark-mode #cs-footer-1292 .cs-link,
-    body.dark-mode #cs-footer-1292 .cs-nav-link,
-    body.dark-mode #cs-footer-1292 .cs-header,
-    body.dark-mode #cs-footer-1292 .cs-copyright,
-    body.dark-mode #cs-footer-1292 .cs-copyright-link {
+    html.dark-mode #cs-footer-1292 .cs-text,
+    html.dark-mode #cs-footer-1292 .cs-link,
+    html.dark-mode #cs-footer-1292 .cs-nav-link,
+    html.dark-mode #cs-footer-1292 .cs-header,
+    html.dark-mode #cs-footer-1292 .cs-copyright,
+    html.dark-mode #cs-footer-1292 .cs-copyright-link {
         color: var(--bodyTextColorWhite);
     }
 
-    body.dark-mode #cs-footer-1292 .cs-link .cs-link-icon {
+    html.dark-mode #cs-footer-1292 .cs-link .cs-link-icon {
         filter: grayscale(1) brightness(1000%);
     }
 }

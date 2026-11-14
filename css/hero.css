@@ -135,13 +135,13 @@
 }
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
-    body.dark-mode #hero-1785 .cs-background:before {
+    html.dark-mode #hero-1785 .cs-background:before {
         opacity: 0.85;
     }
-    body.dark-mode #hero-1785 .cs-graphic {
+    html.dark-mode #hero-1785 .cs-graphic {
         display: none;
     }
-    body.dark-mode #hero-1785 .cs-graphic-dark {
+    html.dark-mode #hero-1785 .cs-graphic-dark {
         display: block;
     }
 }

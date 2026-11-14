@@ -143,27 +143,27 @@
 }
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
-    body.dark-mode #services-1188 .cs-topper {
+    html.dark-mode #services-1188 .cs-topper {
         color: var(--primaryLight);
     }
-    body.dark-mode #services-1188 .cs-item {
+    html.dark-mode #services-1188 .cs-item {
         background-color: var(--medium);
     }
-    body.dark-mode #services-1188 .cs-text,
-    body.dark-mode #services-1188 .cs-item-text {
+    html.dark-mode #services-1188 .cs-text,
+    html.dark-mode #services-1188 .cs-item-text {
         opacity: 0.8;
     }
-    body.dark-mode #services-1188 .cs-picture {
+    html.dark-mode #services-1188 .cs-picture {
         background-color: var(--accent);
     }
-    body.dark-mode #services-1188 .cs-icon {
+    html.dark-mode #services-1188 .cs-icon {
         /* turns it white */
         filter: grayscale(1) brightness(1000%);
     }
-    body.dark-mode #services-1188 .cs-title,
-    body.dark-mode #services-1188 .cs-text,
-    body.dark-mode #services-1188 .cs-h3,
-    body.dark-mode #services-1188 .cs-item-text {
+    html.dark-mode #services-1188 .cs-title,
+    html.dark-mode #services-1188 .cs-text,
+    html.dark-mode #services-1188 .cs-h3,
+    html.dark-mode #services-1188 .cs-item-text {
         color: var(--bodyTextColorWhite);
     }
 }

@@ -1,46 +1,49 @@
-// Helper function to change logo to match viewing mode
+const LOGO_LIGHT = "/src/assets/icons/abg_logo_w_text.svg";
+const LOGO_DARK = "/src/assets/icons/abg_logo_w_text_dark.svg";
+
+function isDarkMode() {
+    return document.documentElement.classList.contains("dark-mode");
+}
+
+function updateTogglePressed() {
+    const themeToggle = document.querySelector("#dark-mode-toggle");
+    if (themeToggle) {
+        themeToggle.setAttribute("aria-pressed", isDarkMode() ? "true" : "false");
+    }
+}
+
 function updateLogo() {
-    const logos = document.querySelectorAll(".cs-logo");
+    const logoSrc = isDarkMode() ? LOGO_DARK : LOGO_LIGHT;
 
-    logos.forEach((logo) => {
-        const img = logo.querySelector("img");
-
-        if (img) {
-            img.src = document.body.classList.contains("dark-mode")
-                ? "src/assets/icons/abg_logo_w_text_dark.svg"
-                : "src/assets/icons/abg_logo_w_text.svg";
-        }
+    document.querySelectorAll(".cs-logo img").forEach((img) => {
+        img.src = logoSrc;
     });
 }
 
-// Helper functions to toggle the dark-mode class
 function enableDarkMode() {
-    document.body.classList.add("dark-mode");
+    document.documentElement.classList.add("dark-mode");
     localStorage.setItem("theme", "dark");
+    updateTogglePressed();
 }
 
 function disableDarkMode() {
-    document.body.classList.remove("dark-mode");
+    document.documentElement.classList.remove("dark-mode");
     localStorage.setItem("theme", "light");
+    updateTogglePressed();
 }
 
-// Check for saved user preference on load
-const currentTheme = localStorage.getItem("theme");
-if (currentTheme === "dark") {
-    enableDarkMode();
-}
-
-// Event listener for CodeStitch toggle button
 document.addEventListener("DOMContentLoaded", () => {
-    const themeToggle = document.querySelector("#dark-mode-toggle"); // Verify this ID matches your navigation HTML ID
-
-    // Set the correct logo when the page loads
     updateLogo();
+    updateTogglePressed();
 
+    const themeToggle = document.querySelector("#dark-mode-toggle");
     if (themeToggle) {
         themeToggle.addEventListener("click", () => {
-            document.body.classList.contains("dark-mode") ? disableDarkMode() : enableDarkMode();
-            // Update the logo to reflect the change
+            if (isDarkMode()) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
             updateLogo();
         });
     }
