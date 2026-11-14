@@ -20,7 +20,7 @@ npm run preview
 
 | Path | Purpose |
 |------|---------|
-| `index.html`, `gallery.html` | Live pages |
+| `index.html`, `gallery.html`, `priorcon.html` | Live pages |
 | `css/` | Global and section styles (`core.css` + stitch CSS per section) |
 | `js/` | Navigation, dark mode, gallery filters, lightbox, mailhide links |
 | `src/assets/icons/` | Logos, social icons, dark-mode sun |
@@ -57,6 +57,8 @@ Each page is a standalone HTML file (header and footer are duplicated on every p
 
 5. **Test**  
    Run `npm run dev`, check desktop and mobile, dark mode, keyboard focus, and any gallery/lightbox behavior.
+
+The **PriorCon** page (`priorcon.html`) uses the same side-by-side and service-card sections as the home page. Update its intro text, the location/date/admission list, and feature cards as details are confirmed. Swap the hero image when you have convention art (same `<picture>` pattern as other images).
 
 ---
 

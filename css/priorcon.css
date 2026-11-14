@@ -1,0 +1,277 @@
+/* PriorCon page — detail blocks and accordions */
+
+#priorcon-mission {
+    padding: var(--sectionPadding);
+    padding-top: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+#priorcon-mission .cs-container {
+    max-width: 80rem;
+    width: 100%;
+    margin: auto;
+}
+
+.priorcon-mission-grid {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+}
+
+@media only screen and (min-width: 64rem) {
+    .priorcon-mission-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+.priorcon-mission-card .cs-title {
+    text-align: left;
+    max-width: none;
+    margin: 0 0 1rem;
+    color: var(--themeColorOne);
+}
+
+.priorcon-mission-card .cs-text {
+    text-align: left;
+    max-width: none;
+    margin: 0 0 1rem;
+}
+
+.priorcon-values-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.priorcon-values-list li {
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e8e8e8;
+    background-color: #f7f7f7;
+    color: var(--bodyTextColor);
+    line-height: 1.5;
+    font-size: 1rem;
+}
+
+.priorcon-values-list strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--headerColor);
+}
+
+@media only screen and (min-width: 0rem) {
+    html.dark-mode .priorcon-mission-card .cs-title,
+    html.dark-mode .priorcon-mission-card .cs-text {
+        color: var(--bodyTextColorWhite);
+    }
+
+    html.dark-mode .priorcon-values-list li {
+        background-color: var(--medium);
+        border-color: transparent;
+        color: var(--bodyTextColorWhite);
+    }
+
+    html.dark-mode .priorcon-values-list strong {
+        color: var(--bodyTextColorWhite);
+    }
+}
+
+#priorcon-details {
+    padding: var(--sectionPadding);
+}
+
+#priorcon-details .cs-container {
+    max-width: 80rem;
+    width: 100%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3rem, 6vw, 4rem);
+}
+
+.priorcon-detail-grid {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+}
+
+@media only screen and (min-width: 64rem) {
+    .priorcon-detail-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+.priorcon-detail-card {
+    padding: clamp(1.5rem, 3vw, 2rem);
+    border: 1px solid #e8e8e8;
+    border-radius: 1rem;
+    background-color: #f7f7f7;
+}
+
+.priorcon-detail-card .cs-title {
+    margin: 0 0 1rem;
+    text-align: left;
+    max-width: none;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--themeColorOne);
+}
+
+.priorcon-detail-card .cs-text {
+    margin: 0 0 1rem;
+    text-align: left;
+    max-width: none;
+}
+
+.priorcon-detail-card .cs-text:last-child {
+    margin-bottom: 0;
+}
+
+.priorcon-detail-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--bodyTextColor);
+    line-height: 1.6;
+}
+
+.priorcon-detail-list li {
+    margin-bottom: 0.5rem;
+}
+
+.priorcon-accordion .cs-title {
+    text-align: left;
+    max-width: none;
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--themeColorOne);
+}
+
+.priorcon-accordion .cs-text {
+    text-align: left;
+    max-width: none;
+    margin: 0 0 1.5rem;
+}
+
+.priorcon-accordion-item {
+    border: 1px solid #e8e8e8;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    background-color: #fff;
+}
+
+.priorcon-accordion-item[open] {
+    border-color: var(--primary);
+}
+
+.priorcon-accordion-item > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.125rem 1.25rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--headerColor);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.priorcon-accordion-item > summary::-webkit-details-marker {
+    display: none;
+}
+
+.priorcon-accordion-item > summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--primary);
+}
+
+.priorcon-accordion-item[open] > summary::after {
+    content: "−";
+}
+
+.priorcon-accordion-body {
+    padding: 0 1.25rem 1.25rem;
+    color: var(--bodyTextColor);
+    line-height: 1.6;
+}
+
+.priorcon-accordion-body p {
+    margin: 0 0 0.75rem;
+}
+
+.priorcon-accordion-body p:last-child {
+    margin-bottom: 0;
+}
+
+.priorcon-accordion-body ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+/* Five feature cards on PriorCon */
+body.page-priorcon #services-1188 .cs-card-group {
+    grid-template-columns: 1fr;
+}
+
+@media only screen and (min-width: 48rem) {
+    body.page-priorcon #services-1188 .cs-card-group {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media only screen and (min-width: 64rem) {
+    body.page-priorcon #services-1188 .cs-card-group {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media only screen and (min-width: 81.25rem) {
+    body.page-priorcon #services-1188 .cs-card-group {
+        grid-template-columns: repeat(5, 1fr);
+        max-width: 80rem;
+    }
+
+    body.page-priorcon #services-1188 .cs-item {
+        max-width: none;
+    }
+}
+
+@media only screen and (min-width: 0rem) {
+    html.dark-mode .priorcon-detail-card {
+        background-color: var(--medium);
+        border-color: transparent;
+    }
+
+    html.dark-mode .priorcon-detail-card .cs-title,
+    html.dark-mode .priorcon-detail-card .cs-text,
+    html.dark-mode .priorcon-detail-list {
+        color: var(--bodyTextColorWhite);
+    }
+
+    html.dark-mode .priorcon-accordion-item {
+        background-color: var(--medium);
+        border-color: transparent;
+    }
+
+    html.dark-mode .priorcon-accordion-item[open] {
+        border-color: var(--primaryLight);
+    }
+
+    html.dark-mode .priorcon-accordion-item > summary {
+        color: var(--bodyTextColorWhite);
+    }
+
+    html.dark-mode .priorcon-accordion-body {
+        color: var(--bodyTextColorWhite);
+    }
+
+    html.dark-mode .priorcon-accordion .cs-title,
+    html.dark-mode .priorcon-accordion .cs-text {
+        color: var(--bodyTextColorWhite);
+    }
+}

@@ -8,6 +8,10 @@ class CS_GalleryFilter {
 		this.$galleries = document.querySelectorAll(this.galleriesSelector);
 		const $filters = document.querySelectorAll(this.filtersSelector);
 
+		if ($filters.length === 0) {
+			return;
+		}
+
 		this.onClick($filters[0]);
 
 		for (const $filter of $filters) {
