@@ -3,8 +3,12 @@ document.querySelectorAll(".cs-gallery img").forEach((img) => {
         const overlay = document.createElement("div");
         overlay.className = "image-lightbox";
 
+        const picture = img.closest("picture");
+        const largeSource = picture?.querySelector('source[media*="min-width"]');
+        const largeSrc = largeSource?.getAttribute("srcset") || img.currentSrc || img.src;
+
         const largeImage = document.createElement("img");
-        largeImage.src = img.src;
+        largeImage.src = largeSrc;
         largeImage.alt = img.alt;
 
         overlay.appendChild(largeImage);
