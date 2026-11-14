@@ -39,6 +39,7 @@ Each page is a standalone HTML file (header and footer are duplicated on every p
    Every page should include at least:
    - `<meta charset="UTF-8" />` and viewport meta
    - `<script src="/js/theme-init.js"></script>` (before CSS, so dark mode does not flash)
+   - Right after the header logo `<img id="site-logo" src="" …>`, include `<script src="/js/theme-logos.js"></script>` (sets logo from the same `localStorage` / system theme as `theme-init.js`, so the nav logo does not flash light on navigation)
    - `core.css` and `styles.css`
    - Section CSS only if you use that stitch (e.g. `gallery.css` + `gallery.js` on a gallery-style page)
    - Shared scripts: `navigation.js`, `darkmode.js`, `config.js`; add `lightbox.js` if the page has `.cs-gallery` images; add `gallery.js` only if you use filter buttons and multiple `data-category` galleries.
