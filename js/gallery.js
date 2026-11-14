@@ -24,6 +24,10 @@ class CS_GalleryFilter {
 		$filter.classList.add(activeClass);
 
 		this.$activeFilter = $filter;
+
+		document.querySelectorAll(this.filtersSelector).forEach((button) => {
+			button.setAttribute("aria-pressed", button === $filter ? "true" : "false");
+		});
 	}
 
 	filter(filter) {

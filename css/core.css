@@ -20,7 +20,23 @@
     --sectionPadding: clamp(3.75rem, 7.82vw, 6.25rem) 1rem;
     --sectionTopPadding: clamp(3.75rem, 7.82vw, 6.25rem);
     --themeColorOne: #3d7da3;
-    --themeColorTwo: #81a43e; 
+    --themeColorTwo: #81a43e;
+    /* Fixed #cs-navigation: reserve space so content and hash links sit below the bar */
+    --header-offset: 4.75rem;
+}
+
+@media only screen and (min-width: 64rem) {
+    :root {
+        --header-offset: 6.5rem;
+    }
+}
+
+html {
+    scroll-padding-top: var(--header-offset);
+}
+
+#main-content {
+    padding-top: var(--header-offset);
 }
 
 body {
@@ -72,6 +88,28 @@ html.dark-mode body {
 
 .cs-text-justify {
     text-align: justify;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 10001;
+    padding: 0.75rem 1rem;
+    background-color: var(--dark);
+    color: var(--bodyTextColorWhite);
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 0.25rem;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
                             
 .filter-theme-color-one{
