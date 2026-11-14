@@ -33,9 +33,6 @@
         flex-wrap: wrap;
         gap: 0.5rem;
     }
-    #gallery-1152 .cs-topper {
-        color: #767676;
-    }
     #gallery-1152 .cs-title {
         margin: 0;
     }
@@ -103,9 +100,6 @@
 }
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
-    html.dark-mode #gallery-1152 .cs-topper {
-        color: var(--secondary);
-    }
     html.dark-mode #gallery-1152 .cs-title {
         color: var(--bodyTextColorWhite);
     }

@@ -109,9 +109,6 @@
 }
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
-    html.dark-mode #services-1188 .cs-topper {
-        color: var(--primaryLight);
-    }
     html.dark-mode #services-1188 .cs-item {
         background-color: var(--medium);
     }
