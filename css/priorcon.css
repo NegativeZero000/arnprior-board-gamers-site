@@ -19,8 +19,36 @@
 @media only screen and (min-width: 64rem) {
     .priorcon-mission-grid {
         grid-template-columns: 1fr 1fr;
-        align-items: start;
+        grid-template-rows: auto auto 1fr;
+        align-items: stretch;
     }
+
+  .priorcon-mission-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: 1 / -1;
+    gap: 0;
+  }
+
+  .priorcon-mission-card .cs-topper {
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .priorcon-mission-card .cs-title {
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .priorcon-mission-body,
+  .priorcon-mission-card .priorcon-values-list {
+    grid-row: 3;
+    align-self: start;
+  }
+
+  .priorcon-mission-body .cs-text:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .priorcon-mission-card .cs-title {
