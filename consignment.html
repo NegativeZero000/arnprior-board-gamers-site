@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script src="/js/theme-init.js"></script>
+        <link rel="stylesheet" href="/css/core.css" />
+        <link rel="stylesheet" href="/css/consignment.css" />
+        <title>PriorCon Bring &amp; Buy — Consignment form</title>
+    </head>
+    <body class="page-consignment">
+        <div class="consignment-container">
+            <div class="top-bar">
+                <h2>PriorCon bring &amp; buy — consignment form</h2>
+            </div>
+
+            <details class="consignment-help">
+                <summary>How to use this form</summary>
+                <div class="consignment-help-body">
+                    <ol>
+                        <li>
+                            Enter your <strong>badge number</strong> from your PriorCon ticket. Every item ID starts with
+                            that number (for example <strong>1042-01</strong>).
+                        </li>
+                        <li>
+                            Add one row per game (or item). Prices are <strong>whole dollars</strong>. Starting price is
+                            your opening ask; Dutch price is the lowest price you will accept if we use a Dutch-style
+                            drop during the sale.
+                        </li>
+                        <li>
+                            <strong>Save draft</strong> stores your work in this browser only. Use the same device and
+                            browser when you come back to finish later.
+                        </li>
+                        <li>
+                            <strong>Export CSV</strong> when you want a file to keep or email to organizers.
+                            <strong>Import CSV</strong> loads a file you exported from this form.
+                        </li>
+                        <li>
+                            <strong>Print list</strong> is a full inventory sheet; <strong>Print tags</strong> makes price
+                            labels to tape on your games at the event.
+                        </li>
+                    </ol>
+                    <p class="consignment-help-note">
+                        Nothing is sent to a server automatically. Keep an exported CSV or a printout if you need a
+                        backup.
+                    </p>
+                </div>
+            </details>
+
+            <div class="header-info">
+        <div class="form-group">
+            <label for="ownerName">Owner name</label>
+            <input type="text" id="ownerName" placeholder="John Doe" autocomplete="name" />
+        </div>
+        <div class="form-group">
+            <label for="sellerBadge">Badge number</label>
+            <input
+                type="text"
+                id="sellerBadge"
+                maxlength="16"
+                placeholder="e.g. 1042"
+                inputmode="numeric"
+                autocomplete="off"
+                oninput="handleBadgeInput()"
+            />
+            <span class="tag-instructions"
+                >Enter the badge number from your PriorCon admission ticket. Item labels use this as your seller ID
+                (for example <strong>1042-01</strong>).</span
+            >
+        </div>
+        <div class="form-group">
+            <label for="ownerCell">Cellphone</label>
+            <input type="tel" id="ownerCell" placeholder="(555) 000-0000">
+        </div>
+        <div class="form-group">
+            <label for="ownerEmail">Email</label>
+            <input type="email" id="ownerEmail" placeholder="john@example.com">
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table id="itemTable">
+            <thead>
+                <tr>
+                    <th style="width: 12%;">Item #</th>
+                    <th>Item title</th>
+                    <th style="width: 15%;">Starting price ($)</th>
+                    <th style="width: 15%;">Dutch price ($)</th>
+                    <th>Notes</th>
+                    <th style="width: 10%;">Action</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Dynamic rows will go here -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="action-btns">
+        <button type="button" class="btn-add" id="btnAddRow" onclick="addRow()">+ Add Row</button>
+        <button type="button" class="btn-save" id="btnSave" onclick="saveToLocal()">Save Draft</button>
+        <button type="button" class="btn-import" id="btnImport" onclick="triggerCSVImport()">Import CSV</button>
+        <button type="button" class="btn-csv" id="btnCsv" onclick="exportCSV()">Export CSV</button>
+        <button type="button" class="btn-pdf" id="btnPdf" onclick="openPrintList()">Print List</button>
+        <button type="button" class="btn-tags" id="btnTags" onclick="openPrintTags()">Print Tags</button>
+    </div>
+</div>
+
+<input type="file" id="csvFileInput" accept=".csv" style="display: none;" onchange="importCSV(event)">
+
+<script>
+    const MOBILE_LABELS = {
+        itemId: "Item #",
+        title: "Item title",
+        startPrice: "Starting price ($)",
+        dutchPrice: "Dutch price ($)",
+        notes: "Notes",
+    };
+
+    function formatWholeDollar(value) {
+        if (value === "" || value === null || value === undefined) {
+            return "";
+        }
+        const amount = Math.round(Number(value));
+        if (Number.isNaN(amount)) {
+            return "";
+        }
+        return "$" + amount;
+    }
+
+    function parseWholeDollar(value) {
+        if (value === "" || value === null || value === undefined) {
+            return "";
+        }
+        const amount = Math.round(parseFloat(String(value).replace("$", "")));
+        return Number.isNaN(amount) ? "" : amount;
+    }
+
+    function normalizeBadge(raw) {
+        return raw.replace(/\s+/g, "").slice(0, 16);
+    }
+
+    function getBadgeValue() {
+        const badge = normalizeBadge(document.getElementById("sellerBadge").value);
+        return badge || "????";
+    }
+
+    function handleBadgeInput() {
+        const input = document.getElementById("sellerBadge");
+        input.value = normalizeBadge(input.value);
+        updateRowIDsOnly();
+    }
+
+    function updateRowIDsOnly() {
+        const badge = getBadgeValue();
+        const rows = document.querySelectorAll("#tableBody tr");
+        rows.forEach((row, index) => {
+            const seq = String(index + 1).padStart(index + 1 >= 100 ? 3 : 2, "0");
+            row.querySelector(".item-id").innerText = `${badge}-${seq}`;
+        });
+    }
+
+    function updateMobileDataLabels() {
+        document.querySelectorAll("#tableBody tr").forEach((row) => {
+            const cells = row.children;
+            if (cells.length >= 6) {
+                cells[0].setAttribute("data-label", MOBILE_LABELS.itemId);
+                cells[1].setAttribute("data-label", MOBILE_LABELS.title);
+                cells[2].setAttribute("data-label", MOBILE_LABELS.startPrice);
+                cells[3].setAttribute("data-label", MOBILE_LABELS.dutchPrice);
+                cells[4].setAttribute("data-label", MOBILE_LABELS.notes);
+                cells[5].setAttribute("data-label", "");
+            }
+        });
+    }
+
+    function addRow(name = "", startPrice = "", dutchPrice = "", notes = "") {
+        const tbody = document.getElementById("tableBody");
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td class="item-id-cell item-id" data-label="${MOBILE_LABELS.itemId}">????-01</td>
+            <td data-label="${MOBILE_LABELS.title}"><input type="text" class="item-title" value="${name}" placeholder="e.g., Catan"></td>
+            <td data-label="${MOBILE_LABELS.startPrice}"><input type="number" step="1" min="0" class="item-start" value="${startPrice}" placeholder="0"></td>
+            <td data-label="${MOBILE_LABELS.dutchPrice}"><input type="number" step="1" min="0" class="item-dutch" value="${dutchPrice}" placeholder="0"></td>
+            <td data-label="${MOBILE_LABELS.notes}"><input type="text" class="item-notes" value="${notes}" placeholder="e.g., NIS, missing 1 meeple"></td>
+            <td><button type="button" class="btn-remove" onclick="removeRow(this)">Delete item</button></td>
+        `;
+
+        tbody.appendChild(row);
+        updateRowIDsOnly();
+    }
+
+    function removeRow(btn) {
+        btn.closest("tr").remove();
+        updateRowIDsOnly();
+    }
+
+    function saveToLocal() {
+        const data = {
+            sellerBadge: document.getElementById("sellerBadge").value,
+            ownerName: document.getElementById("ownerName").value,
+            ownerCell: document.getElementById("ownerCell").value,
+            ownerEmail: document.getElementById("ownerEmail").value,
+            items: [],
+        };
+
+        document.querySelectorAll("#tableBody tr").forEach((row) => {
+            data.items.push({
+                title: row.querySelector(".item-title").value,
+                startPrice: row.querySelector(".item-start").value,
+                dutchPrice: row.querySelector(".item-dutch").value,
+                notes: row.querySelector(".item-notes").value,
+            });
+        });
+
+        localStorage.setItem("consignmentData", JSON.stringify(data));
+        alert("Draft saved in this browser.");
+    }
+
+    function loadFromLocal() {
+        const saved = localStorage.getItem("consignmentData");
+        if (saved) {
+            const data = JSON.parse(saved);
+            document.getElementById("ownerName").value = data.ownerName || "";
+            document.getElementById("ownerCell").value = data.ownerCell || "";
+            document.getElementById("ownerEmail").value = data.ownerEmail || "";
+            document.getElementById("sellerBadge").value =
+                data.sellerBadge || data.sellerTag || "";
+
+            document.getElementById("tableBody").innerHTML = "";
+            if (data.items && data.items.length > 0) {
+                data.items.forEach((item) => addRow(item.title, item.startPrice, item.dutchPrice, item.notes));
+            } else {
+                addRow();
+            }
+        } else {
+            addRow();
+            addRow();
+            addRow();
+        }
+        updateRowIDsOnly();
+        updateMobileDataLabels();
+    }
+
+    function exportCSV() {
+        const badge = document.getElementById("sellerBadge").value;
+        const rows = [];
+
+        rows.push(["Owner", document.getElementById("ownerName").value]);
+        rows.push(["Cellphone", document.getElementById("ownerCell").value]);
+        rows.push(["Email", document.getElementById("ownerEmail").value]);
+        rows.push(["Badge", badge]);
+        rows.push([]);
+        rows.push([
+            MOBILE_LABELS.itemId,
+            MOBILE_LABELS.title,
+            MOBILE_LABELS.startPrice,
+            MOBILE_LABELS.dutchPrice,
+            MOBILE_LABELS.notes,
+        ]);
+
+        document.querySelectorAll("#tableBody tr").forEach((row) => {
+            const id = row.querySelector(".item-id").innerText;
+            const title = row.querySelector(".item-title").value;
+            const start = row.querySelector(".item-start").value;
+            const dutch = row.querySelector(".item-dutch").value;
+            const notes = row.querySelector(".item-notes").value;
+
+            rows.push([id, title, start, dutch, notes]);
+        });
+
+        const csvContent = rows
+            .map((row) =>
+                row
+                    .map((field) => {
+                        const stringField = String(field ?? "");
+                        return `"${stringField.replace(/"/g, '""')}"`;
+                    })
+                    .join(",")
+            )
+            .join("\r\n");
+
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        const url = URL.createObjectURL(blob);
+
+        link.setAttribute("href", url);
+        link.setAttribute("download", `Consignment_${badge || "badge"}.csv`);
+        link.style.visibility = "hidden";
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    function isItemTableHeaderRow(row) {
+        if (!row || !row[0]) {
+            return false;
+        }
+        return String(row[0]).trim().toLowerCase() === "item #";
+    }
+
+    function findItemTableDataStart(lines) {
+        const headerIndex = lines.findIndex(isItemTableHeaderRow);
+        return headerIndex === -1 ? -1 : headerIndex + 1;
+    }
+
+    function triggerCSVImport() {
+        if (confirm("Importing a CSV will replace your current items. Continue?")) {
+            document.getElementById("csvFileInput").click();
+        }
+    }
+
+    function importCSV(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            try {
+                const text = e.target.result;
+                const lines = parseCSVLines(text);
+
+                if (lines.length < 5) {
+                    alert("Could not read that CSV. Use a file exported from this form.");
+                    return;
+                }
+
+                const dataStart = findItemTableDataStart(lines);
+                if (dataStart < 0) {
+                    alert("Could not read that CSV. Use a file exported from this form.");
+                    return;
+                }
+
+                document.getElementById("ownerName").value = lines[0][1] || "";
+                document.getElementById("ownerCell").value = lines[1][1] || "";
+                document.getElementById("ownerEmail").value = lines[2][1] || "";
+                document.getElementById("sellerBadge").value = lines[3][1] || "";
+
+                document.getElementById("tableBody").innerHTML = "";
+
+                let addedAny = false;
+                for (let i = dataStart; i < lines.length; i++) {
+                    const row = lines[i];
+                    if (row.length >= 2 && (row[1] || row[2] || row[3] || row[4])) {
+                        const title = row[1] || "";
+                        const start = row[2] ? parseWholeDollar(row[2]) : "";
+                        const dutch = row[3] ? parseWholeDollar(row[3]) : "";
+                        const notes = row[4] || "";
+
+                        addRow(title, start, dutch, notes);
+                        addedAny = true;
+                    }
+                }
+
+                if (!addedAny) addRow();
+                updateRowIDsOnly();
+                updateMobileDataLabels();
+            } catch (err) {
+                alert("Could not read that CSV. Use a file exported from this form.");
+            } finally {
+                event.target.value = "";
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function parseCSVLines(text) {
+        const lines = [];
+        let currentRow = [];
+        let currentCell = '';
+        let insideQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+            const char = text[i];
+            const nextChar = text[i + 1];
+
+            if (char === '"') {
+                if (insideQuotes && nextChar === '"') {
+                    currentCell += '"';
+                    i++;
+                } else {
+                    insideQuotes = !insideQuotes;
+                }
+            } else if (char === ',' && !insideQuotes) {
+                currentRow.push(currentCell.trim());
+                currentCell = '';
+            } else if ((char === '\r' || char === '\n') && !insideQuotes) {
+                if (char === '\r' && nextChar === '\n') i++;
+                currentRow.push(currentCell.trim());
+                if (currentRow.some(cell => cell.length > 0)) {
+                    lines.push(currentRow);
+                }
+                currentRow = [];
+                currentCell = '';
+            } else {
+                currentCell += char;
+            }
+        }
+        if (currentCell || currentRow.length > 0) {
+            currentRow.push(currentCell.trim());
+            lines.push(currentRow);
+        }
+        return lines;
+    }
+
+    function openPrintList() {
+        const badge = document.getElementById("sellerBadge").value || "????";
+        const name = document.getElementById("ownerName").value || "";
+        const cell = document.getElementById("ownerCell").value || "";
+        const email = document.getElementById("ownerEmail").value || "";
+
+        let tableRows = '';
+        document.querySelectorAll('#tableBody tr').forEach(row => {
+            const id = row.querySelector('.item-id')?.innerText || '';
+            const title = row.querySelector('.item-title')?.value || '';
+            const start = row.querySelector('.item-start')?.value || '';
+            const dutch = row.querySelector('.item-dutch')?.value || '';
+            const notes = row.querySelector('.item-notes')?.value || '';
+
+            tableRows += `
+                <tr>
+                    <td>${id}</td>
+                    <td>${title}</td>
+                    <td>${formatWholeDollar(start)}</td>
+                    <td>${formatWholeDollar(dutch)}</td>
+                    <td>${notes}</td>
+                </tr>
+            `;
+        });
+
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Consignment List - ${badge}</title>
+                <style>
+                    body { font-family: Arial, sans-serif; padding: 20px; color: #333; }
+                    .header-table, .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+                    .header-table td { border: 1px solid #000; padding: 8px; font-weight: bold; }
+                    .data-table th, .data-table td { border: 1px solid #000; padding: 8px; text-align: left; }
+                    .data-table th { background-color: #f2f2f2; }
+                    .actions { margin-bottom: 20px; }
+                    .btn-print { background: #007bff; color: white; padding: 10px 20px; border: none; font-size: 16px; cursor: pointer; border-radius: 4px; }
+                    @media print { .actions { display: none; } }
+                </style>
+            </head>
+            <body>
+                <div class="actions">
+                    <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+                </div>
+                <h2 style="text-align:center;">Consignment list</h2>
+                <table class="header-table">
+                    <tr>
+                        <td style="width:15%;">Owner:</td>
+                        <td style="width:35%;">${name}</td>
+                        <td style="width:15%;">Badge:</td>
+                        <td style="width:35%;">${badge}</td>
+                    </tr>
+                    <tr>
+                        <td>Cellphone:</td>
+                        <td>${cell}</td>
+                        <td>Email:</td>
+                        <td>${email}</td>
+                    </tr>
+                </table>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">Item #</th>
+                            <th style="width: 40%;">Item title</th>
+                            <th style="width: 12%;">Starting price ($)</th>
+                            <th style="width: 12%;">Dutch price ($)</th>
+                            <th style="width: 21%;">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tableRows}
+                    </tbody>
+                </table>
+            </body>
+            </html>
+        `);
+        printWindow.document.close();
+    }
+
+    function openPrintTags() {
+        const badge = document.getElementById("sellerBadge").value || "????";
+        const items = document.querySelectorAll('#tableBody tr');
+
+        let tagsHTML = '';
+        const tagsPerPage = 10;
+
+        items.forEach((row, index) => {
+            if (index % tagsPerPage === 0) {
+                if (index > 0) tagsHTML += `</div>`;
+                tagsHTML += `<div class="tags-page">`;
+            }
+
+            const id = row.querySelector('.item-id')?.innerText || '';
+            const title = row.querySelector('.item-title')?.value || '';
+            const start = row.querySelector('.item-start')?.value || '';
+            const dutch = row.querySelector('.item-dutch')?.value || '';
+            const notes = row.querySelector('.item-notes')?.value || '';
+
+            tagsHTML += `
+                <div class="price-tag">
+                    <div>
+                        <div class="tag-header">
+                            <span class="tag-item-id">${id}</span>
+                            <span style="font-size:0.7em; font-weight:bold; color:#555;">CONSIGNMENT</span>
+                        </div>
+                        <div class="tag-title">${title || 'Untitled Game'}</div>
+                        <div class="tag-prices">
+                            <div class="price-box">
+                                <span class="price-label">Start price</span>
+                                <span class="price-val">${formatWholeDollar(start) || '--'}</span>
+                            </div>
+                            <div class="price-box">
+                                <span class="price-label">Dutch price</span>
+                                <span class="price-val">${formatWholeDollar(dutch) || '--'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tag-notes">
+                        <strong>Notes:</strong> ${notes || "N/A"}
+                    </div>
+                </div>
+            `;
+        });
+
+        if (items.length > 0) tagsHTML += `</div>`;
+
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Price Tags - ${badge}</title>
+                <style>
+                    body { font-family: Arial, sans-serif; padding: 20px; color: #333; margin: 0; }
+                    .actions { margin-bottom: 20px; }
+                    .btn-print { background: #007bff; color: white; padding: 10px 20px; border: none; font-size: 16px; cursor: pointer; border-radius: 4px; }
+                    
+                    .tags-page {
+                        display: grid;
+                        grid-template-columns: repeat(2, 3.45in);
+                        grid-auto-rows: 1.85in;
+                        gap: 0.15in;
+                        page-break-after: always;
+                        box-sizing: border-box;
+                        margin-bottom: 20px;
+                    }
+                    .price-tag {
+                        border: 2px dashed #000;
+                        border-radius: 6px;
+                        padding: 8px 10px;
+                        box-sizing: border-box;
+                        background: #fff;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                        height: 1.85in;
+                        page-break-inside: avoid;
+                        break-inside: avoid;
+                    }
+                    .tag-header {
+                        border-bottom: 1px solid #ccc;
+                        padding-bottom: 2px;
+                        margin-bottom: 3px;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                    }
+                    .tag-item-id { font-size: 1.15em; font-weight: bold; }
+                    .tag-title {
+                        font-size: 0.85em;
+                        font-weight: bold;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        margin-bottom: 4px;
+                        color: #111;
+                    }
+                    .tag-prices {
+                        display: flex;
+                        justify-content: space-around;
+                        background: #f4f4f4;
+                        padding: 3px;
+                        border-radius: 4px;
+                        border: 1px solid #ccc;
+                        margin-bottom: 3px;
+                    }
+                    .price-box { text-align: center; }
+                    .price-label { font-size: 0.6em; text-transform: uppercase; color: #444; display: block; }
+                    .price-val { font-size: 1.05em; font-weight: bold; }
+                    .tag-notes {
+                        font-size: 0.7em;
+                        color: #333;
+                        border-top: 1px solid #ddd;
+                        padding-top: 2px;
+                        height: 0.38in;
+                        overflow: hidden;
+                        word-wrap: break-word;
+                    }
+                    @media print { 
+                        .actions { display: none; } 
+                        body { padding: 0; }
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="actions">
+                    <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+                </div>
+                ${tagsHTML}
+            </body>
+            </html>
+        `);
+        printWindow.document.close();
+    }
+
+    window.onload = loadFromLocal;
+</script>
+</body>
+</html>
