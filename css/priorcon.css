@@ -338,6 +338,49 @@ html.dark-mode .priorcon-intro-list .cs-li strong {
     margin-bottom: 0;
 }
 
+.priorcon-location-map {
+    margin: 1.25rem 0 0;
+    padding: 0;
+}
+
+.priorcon-location-map .cs-gallery {
+    display: inline-block;
+    max-width: 18rem;
+    width: 100%;
+    margin: 0;
+}
+
+.priorcon-location-map .cs-image {
+    display: block;
+    margin: 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid #e8e8e8;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.priorcon-location-map img {
+    width: 100%;
+    height: auto;
+    display: block;
+    vertical-align: middle;
+}
+
+.priorcon-map-caption {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    color: var(--bodyTextColor);
+}
+
+html.dark-mode .priorcon-map-caption {
+    color: var(--bodyTextColorWhite);
+    opacity: 0.85;
+}
+
+html.dark-mode .priorcon-location-map .cs-image {
+    border-color: #555;
+}
+
 .priorcon-detail-list {
     margin: 0;
     padding-left: 1.25rem;
