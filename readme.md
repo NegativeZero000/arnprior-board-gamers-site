@@ -59,7 +59,7 @@ Each page is a standalone HTML file (header and footer are duplicated on every p
 5. **Test**  
    Run `npm run dev`, check desktop and mobile, dark mode, keyboard focus, and any gallery/lightbox behavior.
 
-The **PriorCon** page (`priorcon.html`) uses the same side-by-side and service-card sections as the home page. Update its intro text, the location/date/admission list, and feature cards as details are confirmed. Swap the hero image when you have convention art (same `<picture>` pattern as other images).
+The **PriorCon** page (`priorcon.html`) uses the same side-by-side and service-card sections as the home page. Update its intro text, the location/date/admission list, and feature cards as details are confirmed. The PriorCon hero uses a full-width background photo (`src/assets/images/hero.jpg`) with minimal overlay copy; longer intro text sits in `#priorcon-intro` below.
 
 **Bring & buy consignment:** `consignment.html` is a standalone English-only tool (not wrapped in site header/footer). It uses `theme-init.js` and the same **dark mode toggle** + `localStorage` `theme` key as the main site (`darkmode.js`, `styles.css`). Sellers enter their **PriorCon ticket badge number** as the seller ID for item labels (`badge-01`, etc.). The PriorCon **Bring & buy** accordion links to it with `target="_blank"`. Drafts use `localStorage` (`consignmentData`). Use `#priorcon-bring-buy` on `priorcon.html` to deep-link and auto-open that accordion (`js/priorcon-accordion.js`).
 
