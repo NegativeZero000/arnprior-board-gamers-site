@@ -22,6 +22,11 @@
     #sbsr-1475 .cs-title {
         padding-bottom: 0.5em;
         color: var(--themeColorOne);
+        /* Global .cs-title uses margin: 0 auto, which centers short headings in this flex column */
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+        max-width: none;
     }
     #sbsr-1475 .cs-content {
         /* set text align to left if content needs to be left aligned */
