@@ -120,6 +120,7 @@ html.dark-mode .priorcon-hero-splatter img.priorcon-hero-splatter-dark {
     z-index: 1;
     padding: var(--sectionPadding);
     padding-top: clamp(2rem, 5vw, 3.5rem);
+    padding-bottom: clamp(1.25rem, 3vw, 2rem);
 }
 
 .priorcon-intro-cta {
@@ -127,7 +128,7 @@ html.dark-mode .priorcon-hero-splatter img.priorcon-hero-splatter-dark {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
-    margin: 0 0 clamp(2rem, 5vw, 2.75rem);
+    margin: 0;
 }
 
 .priorcon-intro-cta .cs-text {
@@ -195,7 +196,7 @@ html.dark-mode .priorcon-intro-list .cs-li strong {
 
 #priorcon-mission {
     padding: var(--sectionPadding);
-    padding-top: clamp(2.5rem, 5vw, 3.75rem);
+    padding-top: clamp(1.25rem, 3vw, 2rem);
 }
 
 #priorcon-mission .cs-container {
@@ -509,6 +510,11 @@ html.dark-mode .priorcon-location-map .cs-image {
     padding-left: 1.25rem;
 }
 
+/* “What to expect” — same heading treatment as mission / details */
+body.page-priorcon #services-1188 .cs-content > .cs-title {
+    color: var(--themeColorOne);
+}
+
 /* Five feature cards on PriorCon */
 body.page-priorcon #services-1188 .cs-card-group {
     grid-template-columns: 1fr;
@@ -578,6 +584,10 @@ body.page-priorcon #services-1188 .cs-card-group {
 
     html.dark-mode .priorcon-contact-strip .cs-title,
     html.dark-mode .priorcon-contact-strip .cs-text {
+        color: var(--bodyTextColorWhite);
+    }
+
+    html.dark-mode body.page-priorcon #services-1188 .cs-content > .cs-title {
         color: var(--bodyTextColorWhite);
     }
 }
