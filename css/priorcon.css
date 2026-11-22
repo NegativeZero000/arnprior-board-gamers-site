@@ -123,6 +123,28 @@ html.dark-mode .priorcon-hero-splatter img.priorcon-hero-splatter-dark {
     padding-bottom: clamp(1.25rem, 3vw, 2rem);
 }
 
+.priorcon-intro-register {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.priorcon-register-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-width: min(100%, 18rem);
+}
+
+.priorcon-register-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    display: block;
+    filter: brightness(0) invert(1);
+}
+
 .priorcon-intro-cta {
     display: flex;
     flex-direction: column;
@@ -133,15 +155,22 @@ html.dark-mode .priorcon-hero-splatter img.priorcon-hero-splatter-dark {
 
 .priorcon-intro-cta .cs-text {
     text-align: left;
-    margin-bottom: 1rem;
-}
-
-.priorcon-intro-cta .cs-button-solid {
-    align-self: center;
+    margin-bottom: 0;
 }
 
 .priorcon-intro-cta .priorcon-contact-lead {
     margin-top: 0;
+}
+
+.priorcon-intro-cta .email-link {
+    font-weight: 700;
+    color: var(--themeColorOne);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.priorcon-intro-cta .email-link:hover {
+    color: var(--primary);
 }
 
 .priorcon-intro-container {
@@ -187,6 +216,14 @@ html.dark-mode .priorcon-hero-splatter img.priorcon-hero-splatter-dark {
 html.dark-mode .priorcon-intro-cta .cs-text,
 html.dark-mode .priorcon-intro-container .cs-text,
 html.dark-mode .priorcon-intro-list .cs-li {
+    color: var(--bodyTextColorWhite);
+}
+
+html.dark-mode .priorcon-intro-cta .email-link {
+    color: var(--primaryLight);
+}
+
+html.dark-mode .priorcon-intro-cta .email-link:hover {
     color: var(--bodyTextColorWhite);
 }
 
@@ -326,6 +363,36 @@ html.dark-mode .priorcon-intro-list .cs-li strong {
 .priorcon-contact-strip .cs-text {
     margin: 0 0 1.5rem;
     max-width: none;
+}
+
+.priorcon-contact-strip .cs-text a {
+    font-weight: 700;
+    color: var(--themeColorOne);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.priorcon-contact-strip .cs-text a:hover {
+    color: var(--primary);
+}
+
+.priorcon-contact-strip .priorcon-back-to-top {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--themeColorOne);
+    text-decoration: none;
+    border: 2px solid var(--themeColorOne);
+    border-radius: 1rem;
+    padding: 0.65rem 1.5rem;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.priorcon-contact-strip .priorcon-back-to-top:hover {
+    color: var(--bodyTextColorWhite);
+    background-color: var(--themeColorOne);
 }
 
 #priorcon-details {
@@ -585,6 +652,25 @@ body.page-priorcon #services-1188 .cs-card-group {
     html.dark-mode .priorcon-contact-strip .cs-title,
     html.dark-mode .priorcon-contact-strip .cs-text {
         color: var(--bodyTextColorWhite);
+    }
+
+    html.dark-mode .priorcon-contact-strip .cs-text a {
+        color: var(--primaryLight);
+    }
+
+    html.dark-mode .priorcon-contact-strip .cs-text a:hover {
+        color: var(--bodyTextColorWhite);
+    }
+
+    html.dark-mode .priorcon-contact-strip .priorcon-back-to-top {
+        color: var(--bodyTextColorWhite);
+        border-color: var(--bodyTextColorWhite);
+    }
+
+    html.dark-mode .priorcon-contact-strip .priorcon-back-to-top:hover {
+        color: var(--dark);
+        background-color: var(--bodyTextColorWhite);
+        border-color: var(--bodyTextColorWhite);
     }
 
     html.dark-mode body.page-priorcon #services-1188 .cs-content > .cs-title {
