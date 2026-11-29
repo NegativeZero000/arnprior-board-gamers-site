@@ -882,4 +882,121 @@ body.lightbox-open {
     html.dark-mode #cs-footer-1292 .cs-link .cs-link-icon {
         filter: grayscale(1) brightness(1000%);
     }
+
+    html.dark-mode .home-priorcon-strip {
+        background-color: var(--medium);
+        border-color: transparent;
+    }
+
+    html.dark-mode .home-priorcon-strip-title {
+        color: var(--bodyTextColorWhite);
+    }
+
+    html.dark-mode .home-priorcon-strip-meta {
+        color: var(--bodyTextColorWhite);
+        opacity: 0.9;
+    }
+
+    html.dark-mode .home-priorcon-details {
+        color: var(--primaryLight);
+    }
+
+    html.dark-mode .home-priorcon-details:hover {
+        color: var(--bodyTextColorWhite);
+    }
+}
+
+/* Home — PriorCon promo strip between welcome and service cards */
+.home-priorcon-promo {
+    padding: clamp(1.25rem, 3.5vw, 2.25rem) 1rem;
+}
+
+.home-priorcon-promo .cs-container {
+    max-width: 80rem;
+    width: 100%;
+    margin: auto;
+}
+
+.home-priorcon-strip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    text-align: center;
+    padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 4vw, 2rem);
+    border: 1px solid #e8e8e8;
+    border-radius: 1rem;
+    background-color: #f7f7f7;
+}
+
+.home-priorcon-strip-text {
+    width: 100%;
+}
+
+.home-priorcon-strip .cs-topper {
+    margin-bottom: 0.15rem;
+}
+
+.home-priorcon-strip-title {
+    margin: 0.15rem 0 0.35rem;
+    max-width: none;
+    font-size: clamp(1.375rem, 3vw, 1.75rem);
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--themeColorOne);
+}
+
+.home-priorcon-strip-meta {
+    margin: 0;
+    font-size: clamp(0.9375rem, 2vw, 1.0625rem);
+    line-height: 1.45;
+    color: var(--bodyTextColor);
+}
+
+.home-priorcon-strip-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1rem;
+    width: 100%;
+}
+
+.home-priorcon-register.cs-button-solid {
+    min-width: 10.5rem;
+    line-height: 1.25;
+    padding: 0.85rem 1.35rem;
+}
+
+.home-priorcon-details {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--themeColorOne);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.home-priorcon-details:hover {
+    color: var(--primary);
+}
+
+@media only screen and (min-width: 48rem) {
+    .home-priorcon-strip {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        gap: 1.5rem 2rem;
+    }
+
+    .home-priorcon-strip-text {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .home-priorcon-strip-actions {
+        flex: 0 0 auto;
+        width: auto;
+        justify-content: flex-end;
+    }
 }
