@@ -12,7 +12,8 @@
  *   data-site-config-attr="alt|title|…"  → setAttribute (with data-site-config path)
  *
  *   class="email-link"   → href + mailhide popup from email.mailhideUrl
- *   class="discord-link" → href from discord.groupLink (keeps link text / icons inside)
+ *   class="discord-link"  → href from discord.groupLink (keeps link text / icons inside)
+ *   class="facebook-link" → href from facebook.groupLink
  */
 window.SiteConfig = {
     site: {
@@ -30,9 +31,10 @@ window.SiteConfig = {
         city                   : "Arnprior",
         dateStartDay           : "March 5th",
         dateEndDay             : "6th",
-        venueName              : "Sullivan Community Hall",
-        addressLine            : "236 Madawaska Blvd, Arnprior, ON (behind Rona at the corner of 2nd Ave. and McNab St.)",
-        mapStreetLabel         : "236 Madawaska Boulevard",
+        hours                  : "8:00am to 10:00pm",
+        venueName              : "Maurice Hall",
+        addressLine            : "21 McNab St., Arnprior, ON (across from 52 McNab St.)",
+        mapStreetLabel         : "21 McNab St.",
         admissionWeekendDollars: "30",
         admissionOneDayDollars : "20",
         registrationUrl        : "https://docs.google.com/forms/d/e/1FAIpQLSdu5HUJYkfzYK9A1UAS5EeQD50WkUeloIrDtzYSDPt2jSMtVg/viewform?usp=publish-editor",
@@ -62,6 +64,9 @@ window.SiteConfig = {
         get mapImageAlt() {
             return `Map of ${this.venueName} at ${this.mapStreetLabel}, ${this.city}`;
         },
+        get venuePhotoAlt() {
+            return `Exterior of ${this.venueName} in ${this.city}`;
+        },
         get admissionDisplay() {
             return `$${this.admissionWeekendDollars} full weekend · $${this.admissionOneDayDollars} one day`;
         },
@@ -78,8 +83,11 @@ window.SiteConfig = {
         popupFeatures: "width=580,height=635",
     },
     discord: {
-        groupLink : "https://discord.gg/upMKNp8jcQ"
-    }
+        groupLink: "https://discord.gg/upMKNp8jcQ",
+    },
+    facebook: {
+        groupLink: "https://www.facebook.com/groups/986963238821247",
+    },
 };
 
 function getSiteConfigValue(path) {
@@ -129,14 +137,14 @@ function applySiteConfigBindings() {
     });
 }
 
-function initDiscordLinks() {
-    const discordUrl = getSiteConfigValue("discord.groupLink");
-    if (!discordUrl) {
+function initOutboundLinks(className, configPath) {
+    const url = getSiteConfigValue(configPath);
+    if (!url) {
         return;
     }
 
-    document.querySelectorAll(".discord-link").forEach((link) => {
-        link.setAttribute("href", discordUrl);
+    document.querySelectorAll(className).forEach((link) => {
+        link.setAttribute("href", url);
         if (!link.hasAttribute("target")) {
             link.setAttribute("target", "_blank");
         }
@@ -165,7 +173,8 @@ function initEmailLinks() {
 
 function initSiteConfig() {
     applySiteConfigBindings();
-    initDiscordLinks();
+    initOutboundLinks(".discord-link", "discord.groupLink");
+    initOutboundLinks(".facebook-link", "facebook.groupLink");
     initEmailLinks();
 }
 

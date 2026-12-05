@@ -52,7 +52,13 @@ Edit **`window.SiteConfig`** for facts reused on multiple pages. Under **`priorc
 - `data-site-config-href="priorcon.registrationUrl"` — `href` on links
 - `data-site-config-attr="alt"` with `data-site-config="priorcon.mapImageAlt"` — any attribute
 
-Include `<script src="/js/config.js" defer></script>` on any page that uses those attributes. Email links (`.email-link`) still open mailhide using `SiteConfig.email`.
+Include `<script src="/js/config.js" defer></script>` on any page that uses those attributes.
+
+Link classes (use `href="#"` placeholders in HTML):
+
+- `.email-link` → `email.mailhideUrl` (popup on click)
+- `.discord-link` → `discord.groupLink`
+- `.facebook-link` → `facebook.groupLink`
 
 3. **Body shell** (match existing pages):
    - Skip link: `<a class="skip-link" href="#main-content">Skip to main content</a>`
