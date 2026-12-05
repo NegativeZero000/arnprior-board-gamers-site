@@ -376,23 +376,8 @@ html.dark-mode .priorcon-intro-list .cs-li strong {
     color: var(--primary);
 }
 
-.priorcon-contact-strip .priorcon-back-to-top {
-    display: inline-block;
+.priorcon-contact-strip .priorcon-back-to-top.cs-button-solid {
     margin-top: 1.25rem;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.4;
-    color: var(--themeColorOne);
-    text-decoration: none;
-    border: 2px solid var(--themeColorOne);
-    border-radius: 1rem;
-    padding: 0.65rem 1.5rem;
-    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
-}
-
-.priorcon-contact-strip .priorcon-back-to-top:hover {
-    color: var(--bodyTextColorWhite);
-    background-color: var(--themeColorOne);
 }
 
 #priorcon-details {
@@ -660,17 +645,6 @@ body.page-priorcon #services-1188 .cs-card-group {
 
     html.dark-mode .priorcon-contact-strip .cs-text a:hover {
         color: var(--bodyTextColorWhite);
-    }
-
-    html.dark-mode .priorcon-contact-strip .priorcon-back-to-top {
-        color: var(--bodyTextColorWhite);
-        border-color: var(--bodyTextColorWhite);
-    }
-
-    html.dark-mode .priorcon-contact-strip .priorcon-back-to-top:hover {
-        color: var(--dark);
-        background-color: var(--bodyTextColorWhite);
-        border-color: var(--bodyTextColorWhite);
     }
 
     html.dark-mode body.page-priorcon #services-1188 .cs-content > .cs-title {

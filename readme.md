@@ -44,6 +44,16 @@ Each page is a standalone HTML file (header and footer are duplicated on every p
    - Section CSS only if you use that stitch (e.g. `gallery.css` + `gallery.js` on a gallery-style page)
    - Shared scripts: `navigation.js`, `darkmode.js`, `config.js`; add `lightbox.js` if the page has `.cs-gallery` images; add `gallery.js` only if you use filter buttons and multiple `data-category` galleries.
 
+### Site config (`js/config.js`)
+
+Edit **`window.SiteConfig`** for facts reused on multiple pages. Under **`priorcon`**, change the plain fields (`name`, `year`, `venueName`, prices, etc.); **getters** build strings such as `titleFull`, `dateDisplay`, and `documentTitle` from those values so you do not repeat the event name or year. **`site.name`** is used in the browser title suffix. HTML keeps **placeholder** text for view-source / no-JS; on `DOMContentLoaded`, `config.js` fills elements marked with:
+
+- `data-site-config="priorcon.dateDisplay"` — `textContent` (also `<title>`)
+- `data-site-config-href="priorcon.registrationUrl"` — `href` on links
+- `data-site-config-attr="alt"` with `data-site-config="priorcon.mapImageAlt"` — any attribute
+
+Include `<script src="/js/config.js" defer></script>` on any page that uses those attributes. Email links (`.email-link`) still open mailhide using `SiteConfig.email`.
+
 3. **Body shell** (match existing pages):
    - Skip link: `<a class="skip-link" href="#main-content">Skip to main content</a>`
    - Copy `header` and `footer` from an existing page
