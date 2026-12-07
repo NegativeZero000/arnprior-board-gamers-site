@@ -560,6 +560,22 @@ html.dark-mode .priorcon-location-gallery .cs-image {
     margin-bottom: 0;
 }
 
+.priorcon-accordion-subheading {
+    margin: 1.25rem 0 0.35rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e8e8e8;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--headerColor);
+}
+
+.priorcon-accordion-body > .priorcon-accordion-subheading:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
 .priorcon-accordion-cta {
     margin-top: 0.25rem;
 }
@@ -629,6 +645,11 @@ body.page-priorcon #services-1188 .cs-card-group {
 
     html.dark-mode .priorcon-accordion-body {
         color: var(--bodyTextColorWhite);
+    }
+
+    html.dark-mode .priorcon-accordion-subheading {
+        color: var(--bodyTextColorWhite);
+        border-top-color: rgba(250, 251, 252, 0.12);
     }
 
     html.dark-mode .priorcon-accordion .cs-title,
