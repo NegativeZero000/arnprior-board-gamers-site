@@ -14,6 +14,7 @@
  *   class="email-link"   → href + mailhide popup from email.mailhideUrl
  *   class="discord-link"  → href from discord.groupLink (keeps link text / icons inside)
  *   class="facebook-link" → href from facebook.groupLink
+ *   class="register-link"  → href from priorcon.registrationUrl (text via data-site-config)
  */
 window.SiteConfig = {
     site: {
@@ -38,7 +39,7 @@ window.SiteConfig = {
         admissionWeekendDollars: "30",
         admissionOneDayDollars : "20",
         registrationUrl        : "https://docs.google.com/forms/d/e/1FAIpQLSdu5HUJYkfzYK9A1UAS5EeQD50WkUeloIrDtzYSDPt2jSMtVg/viewform?usp=publish-editor",
-        registrationLinkText   : "Register online",
+        registrationLinkText   : "Register Now",
         bringBuyWeekday        : "Saturday",
         bringBuyCalendarLabel  : "March 6th",
         bringBuyOpen           : "9:00am",
@@ -175,6 +176,7 @@ function initSiteConfig() {
     applySiteConfigBindings();
     initOutboundLinks(".discord-link", "discord.groupLink");
     initOutboundLinks(".facebook-link", "facebook.groupLink");
+    initOutboundLinks(".register-link", "priorcon.registrationUrl");
     initEmailLinks();
 }
 

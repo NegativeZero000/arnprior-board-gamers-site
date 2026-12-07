@@ -162,14 +162,20 @@ html.dark-mode .priorcon-hero-splatter img.priorcon-hero-splatter-dark {
     margin-top: 0;
 }
 
-.priorcon-intro-cta .email-link {
+.priorcon-inline-link,
+.priorcon-intro-cta .email-link,
+.priorcon-contact-strip .cs-text a,
+.priorcon-detail-card .cs-text a.priorcon-inline-link {
     font-weight: 700;
     color: var(--themeColorOne);
     text-decoration: underline;
     text-underline-offset: 0.15em;
 }
 
-.priorcon-intro-cta .email-link:hover {
+.priorcon-inline-link:hover,
+.priorcon-intro-cta .email-link:hover,
+.priorcon-contact-strip .cs-text a:hover,
+.priorcon-detail-card .cs-text a.priorcon-inline-link:hover {
     color: var(--primary);
 }
 
@@ -219,11 +225,15 @@ html.dark-mode .priorcon-intro-list .cs-li {
     color: var(--bodyTextColorWhite);
 }
 
-html.dark-mode .priorcon-intro-cta .email-link {
+html.dark-mode .priorcon-inline-link,
+html.dark-mode .priorcon-intro-cta .email-link,
+html.dark-mode .priorcon-detail-card .cs-text a.priorcon-inline-link {
     color: var(--primaryLight);
 }
 
-html.dark-mode .priorcon-intro-cta .email-link:hover {
+html.dark-mode .priorcon-inline-link:hover,
+html.dark-mode .priorcon-intro-cta .email-link:hover,
+html.dark-mode .priorcon-detail-card .cs-text a.priorcon-inline-link:hover {
     color: var(--bodyTextColorWhite);
 }
 
@@ -363,17 +373,6 @@ html.dark-mode .priorcon-intro-list .cs-li strong {
 .priorcon-contact-strip .cs-text {
     margin: 0 0 1.5rem;
     max-width: none;
-}
-
-.priorcon-contact-strip .cs-text a {
-    font-weight: 700;
-    color: var(--themeColorOne);
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-}
-
-.priorcon-contact-strip .cs-text a:hover {
-    color: var(--primary);
 }
 
 .priorcon-contact-strip .priorcon-back-to-top.cs-button-solid {
