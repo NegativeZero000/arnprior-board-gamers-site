@@ -69,7 +69,7 @@ window.SiteConfig = {
             return `Exterior of ${this.venueName} in ${this.city}`;
         },
         get admissionDisplay() {
-            return `$${this.admissionWeekendDollars} full weekend · $${this.admissionOneDayDollars} one day`;
+            return `$${this.admissionWeekendDollars} full con pass · $${this.admissionOneDayDollars} one day`;
         },
         get bringBuyHoursDisplay() {
             return `${this.bringBuyWeekday} ${this.bringBuyCalendarLabel} ${this.bringBuyOpen}-${this.bringBuyClose} (Dutch at ${this.bringBuyDutchTime})`;
