@@ -892,6 +892,10 @@ body.lightbox-open {
         color: var(--bodyTextColorWhite);
     }
 
+    html.dark-mode .home-priorcon-strip-title .priorcon-logo-year {
+        color: var(--bodyTextColorWhite);
+    }
+
     html.dark-mode .home-priorcon-strip-meta {
         color: var(--bodyTextColorWhite);
         opacity: 0.9;
@@ -944,6 +948,34 @@ body.lightbox-open {
     font-weight: 900;
     line-height: 1.2;
     color: var(--themeColorOne);
+}
+
+/* PriorCon logo mark + edition year (home promo and con hero) */
+.priorcon-logo-lockup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+    line-height: 1;
+}
+
+.priorcon-logo {
+    display: block;
+    width: auto;
+    height: clamp(1.85rem, 4.5vw, 2.65rem);
+    max-width: min(100%, 16.75rem);
+}
+
+.priorcon-logo-year {
+    font-size: clamp(1.5rem, 3.5vw, 2.125rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--themeColorOne);
+}
+
+.home-priorcon-strip-title.priorcon-logo-lockup {
+    font-size: inherit;
 }
 
 .home-priorcon-strip-meta {

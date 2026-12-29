@@ -107,6 +107,29 @@ html.dark-mode .priorcon-hero-splatter img.priorcon-hero-splatter-dark {
     text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
 
+.priorcon-hero-title.priorcon-logo-lockup {
+    font-size: inherit;
+    flex-wrap: nowrap;
+    gap: 0.5rem 0.85rem;
+}
+
+.priorcon-hero-title .priorcon-logo {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    max-height: clamp(4.5rem, 14vw, 7rem);
+    max-width: min(42rem, calc(100% - 4.75rem));
+    filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.45));
+}
+
+.priorcon-hero-title .priorcon-logo-year {
+    flex: 0 0 auto;
+    font-size: clamp(2.5rem, 7vw, 4.25rem);
+    color: #fff;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
 .priorcon-hero-meta {
     margin: 0;
     font-size: clamp(1rem, 2.5vw, 1.125rem);
@@ -198,30 +221,41 @@ html.dark-mode .priorcon-hero-splatter img.priorcon-hero-splatter-dark {
     margin: 0 0 1.5rem;
     padding: 0;
     list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    display: grid;
+    grid-template-columns: 1.5rem max-content minmax(0, 1fr);
+    column-gap: 0.65rem;
+    row-gap: 0.75rem;
+    align-items: start;
 }
 
 .priorcon-intro-list .cs-li {
+    display: contents;
     font-size: var(--bodyFontSize);
     line-height: 1.5;
     color: var(--bodyTextColor);
-    display: flex;
-    align-items: flex-start;
-    gap: 0.5rem;
-    justify-content: flex-start;
 }
 
-.priorcon-intro-list .cs-icon {
+.priorcon-intro-list-icon {
     width: 1.5rem;
-    flex-shrink: 0;
+    height: 1.5rem;
+    justify-self: center;
     margin-top: 1px;
+}
+
+.priorcon-intro-list-label {
+    font-weight: 700;
+    color: var(--headerColor);
+    white-space: nowrap;
+}
+
+.priorcon-intro-list-value {
+    min-width: 0;
+    color: var(--bodyTextColor);
 }
 
 html.dark-mode .priorcon-intro-cta .cs-text,
 html.dark-mode .priorcon-intro-container .cs-text,
-html.dark-mode .priorcon-intro-list .cs-li {
+html.dark-mode .priorcon-intro-list-value {
     color: var(--bodyTextColorWhite);
 }
 
@@ -237,7 +271,7 @@ html.dark-mode .priorcon-detail-card .cs-text a.priorcon-inline-link:hover {
     color: var(--bodyTextColorWhite);
 }
 
-html.dark-mode .priorcon-intro-list .cs-li strong {
+html.dark-mode .priorcon-intro-list-label {
     color: var(--bodyTextColorWhite);
 }
 
